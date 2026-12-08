@@ -1,616 +1,426 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="UD SUMBER JAYA menyediakan bibit kelapa sawit bersertifikat dengan pilihan varietas DxP AVROS, TEMBHA, dan SPRING.">
-    <title>UD SUMBER JAYA | Bibit Kelapa Sawit Bersertifikat</title>
-    
-    <!-- Google Fonts: Playfair Display (Elegan) & Outfit (Modern) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="UD SUMBER JAYA menyediakan bibit kelapa sawit bersertifikat dengan pilihan varietas DxP AVROS, TEMBHA, dan SPRING."
+        />
+        <title>UD SUMBER JAYA | Bibit Kelapa Sawit Bersertifikat</title>
 
-    <style>
-        /* ================= VARIABLES ================= */
-        :root {
-            --primary-dark: #0A2E1A;
-            --primary-green: #1B5E20;
-            --accent-green: #2E7D32;
-            --gold: #D4AF37;
-            --gold-light: #F3E5AB;
-            --white: #FFFFFF;
-            --off-white: #F8F9FA;
-            --text-gray: #555555;
-            --shadow-soft: 0 10px 30px rgba(0,0,0,0.08);
-            --shadow-hover: 0 15px 40px rgba(0,0,0,0.15);
-            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-            
-            --font-main: 'Outfit', sans-serif;
-            --font-title: 'Playfair Display', serif;
-        }
+        <!-- Google Fonts: Playfair Display & Outfit -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+            rel="stylesheet"
+        />
 
-        /* ================= RESET & BASE ================= */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: 85px; }
-        body {
-            font-family: var(--font-main);
-            color: var(--text-gray);
-            background-color: var(--off-white);
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
+        <!-- Font Awesome -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
 
-        h1, h2, h3, h4 { 
-            font-family: var(--font-main); 
-            color: var(--primary-dark); 
-            font-weight: 700; 
-        }
-        
-        a { text-decoration: none; color: inherit; transition: var(--transition); }
-        ul { list-style: none; }
-
-        /* ================= NAVBAR & TOPBAR ================= */
-        .topbar {
-            background: var(--primary-dark);
-            color: #e9efe9;
-            font-size: 12px;
-            padding: 8px 0;
-            text-align: center;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-        }
-
-        nav {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
-            transition: var(--transition);
-        }
-
-        .nav-container {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo { font-family: var(--font-main); font-size: 1.6rem; font-weight: 700; color: var(--primary-dark); display: flex; align-items: center; gap: 12px; letter-spacing: 1px; }
-        .logo i { color: var(--gold); font-size: 1.8rem; }
-
-        .nav-links { display: flex; gap: 2.5rem; }
-        .nav-links a { font-weight: 600; font-size: 0.95rem; color: var(--primary-dark); position: relative; padding-bottom: 5px; cursor: pointer; }
-        .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background-color: var(--gold); transition: var(--transition); }
-        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
-        .nav-links a.active { color: var(--primary-green); }
-
-        /* ================= PAGE SYSTEM ================= */
-        .page { display: none; padding-top: 40px; min-height: 100vh; animation: fadeInPage 0.8s ease; }
-        .page.active { display: block; }
-        @keyframes fadeInPage { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* ================= HERO SECTION ================= */
-        .hero {
-            position: relative;
-            height: 90vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: var(--white);
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-green) 100%);
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '\f4d8';
-            font-family: 'Font Awesome 6 Free';
-            font-weight: 900;
-            position: absolute;
-            font-size: 45rem;
-            color: rgba(255, 255, 255, 0.02);
-            bottom: -12rem;
-            right: -8rem;
-            z-index: 0;
-            transform: rotate(-15deg);
-        }
-
-        .hero-content { max-width: 900px; padding: 2rem; position: relative; z-index: 1; }
-        
-        /* Font Pembuka Diganti dengan Playfair Display */
-        .hero h1 { 
-            font-family: var(--font-title);
-            font-size: 5rem; 
-            color: var(--white); 
-            margin-bottom: 1rem; 
-            text-shadow: 0 10px 30px rgba(0,0,0,0.5); 
-            letter-spacing: 1px; 
-            font-weight: 700;
-            animation: slideUp 1s ease; 
-        }
-        
-        .hero h2 { 
-            font-family: var(--font-main); 
-            font-size: 1.5rem; 
-            font-weight: 300; 
-            color: var(--gold-light); 
-            margin-bottom: 2rem; 
-            letter-spacing: 4px; 
-            text-transform: uppercase; 
-            animation: slideUp 1.2s ease; 
-        }
-        
-        .hero p.slogan { 
-            font-family: var(--font-title);
-            font-size: 1.4rem; 
-            font-style: italic; 
-            margin-bottom: 3rem; 
-            opacity: 0.9; 
-            font-weight: 400; 
-            animation: slideUp 1.4s ease; 
-        }
-        
-        .btn {
-            display: inline-block; padding: 1rem 3rem; background-color: var(--gold); color: var(--primary-dark);
-            font-weight: 600; border-radius: 50px; border: 2px solid var(--gold); cursor: pointer; transition: var(--transition);
-            font-size: 1.05rem; letter-spacing: 1px; animation: slideUp 1.6s ease;
-            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
-        }
-        .btn:hover { background-color: transparent; color: var(--gold); transform: translateY(-5px); box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4); }
-
-        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* ================= GENERAL SECTION ================= */
-        .section-container { max-width: 1180px; margin: 50px auto; padding: 0 22px; }
-        .section-header { text-align: center; margin-bottom: 3rem; }
-        .section-header h2 { font-size: 2.8rem; color: var(--primary-dark); margin-bottom: 0.5rem; font-weight: 700; }
-        .section-header p { font-size: 1.1rem; color: var(--text-gray); max-width: 600px; margin: 0 auto; }
-        .divider { width: 80px; height: 3px; background-color: var(--gold); margin: 1rem auto; border-radius: 2px; }
-
-        /* ================= TENTANG KAMI ================= */
-        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-        
-        .about-icon-box {
-            height: 350px;
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-dark));
-            border-radius: 15px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: var(--shadow-soft);
-            color: var(--gold);
-            gap: 15px;
-        }
-        .about-icon-box i { font-size: 8rem; }
-        .about-icon-box span { font-family: var(--font-main); font-size: 1.2rem; font-weight: 700; letter-spacing: 2px; color: var(--white); }
-
-        .contact-list { margin-top: 1.5rem; }
-        .contact-list li { display: flex; gap: 1rem; margin-bottom: 1rem; align-items: flex-start; }
-        .contact-list i { color: var(--gold); font-size: 1.2rem; margin-top: 4px; }
-        .contact-list a { color: var(--primary-green); font-weight: 600; text-decoration: underline; }
-
-        /* ================= KATALOG VARIETAS ================= */
-        .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-
-        .card {
-            background: var(--white); border-radius: 16px; overflow: hidden;
-            box-shadow: var(--shadow-soft); border: 1px solid #e5ebe3;
-            display: flex; flex-direction: column; transition: var(--transition);
-        }
-        .card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
-
-        .card-icon-wrapper {
-            position: relative;
-            height: 200px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #F0F7F0;
-            overflow: hidden;
-        }
-
-        .card-icon-wrapper i { font-size: 6rem; color: var(--primary-green); transition: var(--transition); }
-        .card:hover .card-icon-wrapper i { transform: scale(1.1); color: var(--gold); }
-
-        .card-badge {
-            position: absolute; top: 15px; right: 15px; background: var(--gold); color: var(--primary-dark);
-            padding: 0.4rem 1rem; border-radius: 30px; font-size: 0.75rem; font-weight: 700;
-            letter-spacing: 1px; text-transform: uppercase; z-index: 2;
-        }
-
-        .info { padding: 22px; flex-grow: 1; display: flex; flex-direction: column; }
-        .info .tag { font-size: 10px; letter-spacing: 1.3px; color: var(--primary-green); font-weight: bold; text-transform: uppercase; }
-        .info h3 { color: var(--primary-dark); font-size: 1.5rem; margin: 10px 0; }
-        .info p { font-size: 14px; line-height: 1.65; color: var(--text-gray); margin-bottom: 15px; }
-
-        .feature-list { margin-bottom: 15px; }
-        .feature-list li { font-size: 13px; margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px; }
-        .feature-list i { color: var(--primary-green); margin-top: 4px; }
-
-        .land-info {
-            background: #F0F7F0; padding: 15px; border-radius: 10px; font-size: 13px;
-            color: var(--primary-dark); border-left: 4px solid var(--gold); margin-top: auto;
-        }
-
-        /* ================= KEUNGGULAN ================= */
-        .features-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
-        
-        .feature-card {
-            background: var(--white); padding: 2.5rem 2rem; border-radius: 20px; text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-            flex: 1 1 250px; max-width: 320px; border: 1px solid rgba(0,0,0,0.03); position: relative; overflow: hidden;
-        }
-        
-        .feature-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(27, 94, 32, 0.15); }
-
-        .feature-icon {
-            width: 85px; height: 85px; background: linear-gradient(135deg, #1B5E20 0%, #0A2E1A 100%);
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 1.5rem; color: var(--gold); font-size: 2.2rem;
-            box-shadow: 0 10px 20px rgba(10, 46, 26, 0.3); transition: all 0.5s ease;
-            border: 2px solid rgba(212, 175, 55, 0.3);
-        }
-
-        .feature-card:hover .feature-icon {
-            transform: rotate(15deg) scale(1.1);
-            background: linear-gradient(135deg, var(--gold) 0%, #b8952b 100%);
-            color: var(--white); box-shadow: 0 15px 25px rgba(212, 175, 55, 0.4);
-            border-color: transparent;
-        }
-
-        .feature-card h4 { font-size: 1.3rem; margin-bottom: 1rem; letter-spacing: -0.5px; }
-        .feature-card p { font-size: 0.95rem; color: #666; line-height: 1.6; }
-
-        /* ================= KONTAK ================= */
-        .contact-wrapper { max-width: 800px; margin: 0 auto; background: var(--white); padding: 3rem; border-radius: 15px; box-shadow: var(--shadow-soft); }
-        .contact-item { display: flex; gap: 1.5rem; margin-bottom: 2rem; align-items: flex-start; }
-        .contact-icon {
-            width: 60px; height: 60px; background: #F0F7F0; border: 2px solid var(--gold); border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; color: var(--primary-dark); font-size: 1.5rem; flex-shrink: 0;
-        }
-        .contact-text h4 { font-size: 1.1rem; margin-bottom: 0.3rem; color: var(--primary-dark); }
-        
-        .contact-text a.btn-wa-text { 
-            color: var(--primary-green); font-weight: 700; font-size: 1.2rem; text-decoration: underline; display: inline-block; margin-top: 5px; 
-        }
-        .contact-text a.btn-wa-text:hover { color: var(--gold); }
-
-        /* Area QR Code */
-        .qr-container {
-            text-align: center; margin-top: 2.5rem; padding: 20px; background: #F8FCF8;
-            border: 2px dashed var(--primary-green); border-radius: 15px;
-        }
-        .qr-container h4 { margin-bottom: 10px; color: var(--primary-dark); font-family: var(--font-main); }
-        .qr-container img { display: inline-block; width: 180px; height: 180px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .qr-container p { font-size: 0.85rem; color: #777; margin-top: 10px; }
-
-        /* Tombol WA Besar di Halaman Kontak */
-        .btn-wa-large {
-            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-            background-color: #25d366; border-color: #25d366; color: #fff; margin-top: 2rem;
-            padding: 15px 30px; font-size: 1.1rem; border-radius: 50px; font-weight: 700; transition: var(--transition);
-        }
-        .btn-wa-large:hover { background-color: #128C7E; border-color: #128C7E; color: #fff; transform: translateY(-3px); }
-
-        /* ================= TOMBOL WHATSAPP MELAYANG ================= */
-        .wa-float {
-            position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px;
-            background-color: #25d366; color: #FFF; border-radius: 50px; text-align: center; font-size: 35px;
-            box-shadow: 2px 2px 15px rgba(0,0,0,0.3); z-index: 1000; display: flex; align-items: center; justify-content: center;
-            transition: var(--transition); animation: pulse 2s infinite;
-        }
-        .wa-float:hover { background-color: #128C7E; color: #FFF; transform: scale(1.1); }
-        
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-        }
-
-        /* ================= FOOTER ================= */
-        footer { background-color: var(--primary-dark); color: var(--white); text-align: center; padding: 3rem 2rem; margin-top: 4rem; }
-        footer .footer-logo { font-family: var(--font-title); font-size: 1.8rem; font-weight: 700; color: var(--gold); margin-bottom: 1rem; display: block; }
-
-        /* ================= RESPONSIVE ================= */
-        @media (max-width: 992px) {
-            .grid { grid-template-columns: repeat(2, 1fr); }
-            .about-grid { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 3.5rem; }
-        }
-        @media (max-width: 768px) {
-            .nav-container { flex-direction: column; padding: 1rem; }
-            .nav-links { margin-top: 1rem; gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
-            .grid { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 2.8rem; }
-            .hero h2 { font-size: 1.1rem; letter-spacing: 2px; }
-            .contact-wrapper { padding: 1.5rem; }
-            .wa-float { width: 50px; height: 50px; font-size: 28px; bottom: 20px; right: 20px; }
-        }
-    </style>
-</head>
-<body>
-
-    <div class="topbar">
-        Melayani Penjualan Bibit Kelapa Sawit Bersertifikat | Desa Silo Bonto, Silau Laut, Asahan
-    </div>
-
-    <!-- NAVBAR -->
-    <nav>
-        <div class="nav-container">
-            <div class="logo"><i class="fas fa-tree"></i> UD SUMBER JAYA</div>
-            <ul class="nav-links">
-                <li><a href="#" data-page="beranda" class="active" onclick="navigate('beranda', event)">Beranda</a></li>
-                <li><a href="#" data-page="tentang" onclick="navigate('tentang', event)">Tentang Kami</a></li>
-                <li><a href="#" data-page="varietas" onclick="navigate('varietas', event)">Varietas Bibit</a></li>
-                <li><a href="#" data-page="keunggulan" onclick="navigate('keunggulan', event)">Keunggulan</a></li>
-                <li><a href="#" data-page="kontak" onclick="navigate('kontak', event)">Kontak</a></li>
-            </ul>
+        <!-- Stylesheet -->
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div class="topbar">
+            Melayani Penjualan Bibit Kelapa Sawit Bersertifikat | Desa Silo
+            Bonto, Silau Laut, Asahan
         </div>
-    </nav>
 
-    <!-- PAGE BERANDA -->
-    <div id="page-beranda" class="page active">
-        <div class="hero">
-            <div class="hero-content">
-                <h1>UD SUMBER JAYA</h1>
-                <h2>Menjual Bibit Kelapa Sawit Bersertifikat</h2>
-                <p class="slogan">"Bibit Berkualitas, Investasi Masa Depan Perkebunan"</p>
-                <a href="#" class="btn" onclick="navigate('varietas', event)">Lihat Varietas Unggulan</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- PAGE TENTANG KAMI -->
-    <div id="page-tentang" class="page">
-        <div class="section-container">
-            <div class="section-header">
-                <h2>Tentang Kami</h2>
-                <div class="divider"></div>
-                <p>Membangun masa depan perkebunan yang lebih produktif dan berkelanjutan.</p>
-            </div>
-            <div class="about-grid">
-                <div class="about-icon-box">
+        <!-- NAVBAR -->
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
                     <i class="fas fa-tree"></i>
-                    <span>UD SUMBER JAYA</span>
+                    UD SUMBER JAYA
                 </div>
-                <div class="about-text">
-                    <h3>Profil Usaha</h3>
-                    <p><strong>UD SUMBER JAYA</strong> adalah usaha yang bergerak di bidang penjualan bibit kelapa sawit bersertifikat. Kami berkomitmen untuk menyediakan bibit unggul berkualitas tinggi guna membantu petani dan pengusaha perkebunan meningkatkan hasil produksi secara berkelanjutan.</p>
-                    <p>Dengan pengalaman dan dedikasi, setiap bibit yang kami distribusikan telah melalui proses seleksi ketat dan sesuai dengan standar resmi perbenihan.</p>
-                    
-                    <ul class="contact-list">
-                        <li>
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Desa Silo Bonto Dusun 1, Kecamatan Silau Laut, Kabupaten Asahan, Sumatera Utara</span>
-                        </li>
-                        <li>
-                            <i class="fab fa-whatsapp"></i>
-                            <!-- Tautan diarahkan ke WhatsApp Web/App -->
-                            <span>WhatsApp: <a href="https://api.whatsapp.com/send?phone=6281362378843&text=Halo%20UD%20SUMBER%20JAYA,%20saya%20ingin%20bertanya%20mengenai%20bibit%20kelapa%20sawit." target="_blank" rel="noopener noreferrer">+62 813-6237-8843</a> (Khairul Rahmadi)</span>
-                        </li>
-                    </ul>
+                <ul class="nav-links">
+                    <li>
+                        <a href="#beranda" data-page="beranda" class="active"
+                            >Beranda</a
+                        >
+                    </li>
+                    <li>
+                        <a href="#tentang" data-page="tentang">Tentang Kami</a>
+                    </li>
+                    <li>
+                        <a href="#varietas" data-page="varietas"
+                            >Varietas Bibit</a
+                        >
+                    </li>
+                    <li>
+                        <a href="#keunggulan" data-page="keunggulan"
+                            >Keunggulan</a
+                        >
+                    </li>
+                    <li><a href="#kontak" data-page="kontak">Kontak</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- PAGE BERANDA -->
+        <section id="page-beranda" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>UD SUMBER JAYA</h1>
+                    <h2>Menjual Bibit Kelapa Sawit Bersertifikat</h2>
+                    <p class="slogan">
+                        "Bibit Berkualitas, Investasi Masa Depan Perkebunan"
+                    </p>
+                    <a href="#varietas" class="btn" data-page="varietas"
+                        >Lihat Varietas Unggulan</a
+                    >
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- PAGE VARIETAS -->
-    <div id="page-varietas" class="page">
-        <div class="section-container">
-            <div class="section-header">
-                <h2>Katalog Varietas Bibit</h2>
-                <div class="divider"></div>
-                <p>Kenali pilihan varietas unggul yang tersedia di UD SUMBER JAYA.</p>
-            </div>
-            
-            <div class="grid">
-                <!-- Varietas 1: AVROS -->
-                <article class="card">
-                    <div class="card-icon-wrapper">
-                        <i class="fas fa-seedling"></i>
-                        <span class="card-badge">Unggulan</span>
-                    </div>
-                    <div class="info">
-                        <span class="tag">Produktivitas Tinggi</span>
-                        <h3>D X P AVROS</h3>
-                        <p>Varietas unggul yang telah teruji dengan produktivitas tinggi dan ketahanan terhadap kondisi lingkungan.</p>
-                        <ul class="feature-list">
-                            <li><i class="fas fa-check-circle"></i> Produksi TBS tinggi (25-30 ton/ha/tahun)</li>
-                            <li><i class="fas fa-check-circle"></i> Tahan terhadap penyakit busuk pangkal batang</li>
-                            <li><i class="fas fa-check-circle"></i> Daging buah tebal dan rendemen tinggi</li>
-                        </ul>
-                        <div class="land-info">
-                            <strong>Kesesuaian Lahan:</strong>
-                            Dataran rendah hingga sedang (0-400 mdpl), curah hujan 1.500-3.000 mm/tahun.
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Varietas 2: TEMBHA -->
-                <article class="card">
-                    <div class="card-icon-wrapper">
-                        <i class="fas fa-leaf"></i>
-                        <span class="card-badge">Adaptif</span>
-                    </div>
-                    <div class="info">
-                        <span class="tag">Pertumbuhan Cepat</span>
-                        <h3>D X P TEMBHA</h3>
-                        <p>Bibit dengan pertumbuhan vegetatif cepat dan adaptif terhadap berbagai jenis tanah perkebunan.</p>
-                        <ul class="feature-list">
-                            <li><i class="fas fa-check-circle"></i> Pertumbuhan batang cepat dan kokoh</li>
-                            <li><i class="fas fa-check-circle"></i> Produksi TBS stabil (20-26 ton/ha/tahun)</li>
-                            <li><i class="fas fa-check-circle"></i> Cocok untuk lahan marginal</li>
-                        </ul>
-                        <div class="land-info">
-                            <strong>Kesesuaian Lahan:</strong>
-                            Lahan kering hingga basah (0-300 mdpl), toleran terhadap tanah asam.
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Varietas 3: SPRING -->
-                <article class="card">
-                    <div class="card-icon-wrapper">
+        <!-- PAGE TENTANG KAMI -->
+        <section id="page-tentang" class="page">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Tentang Kami</h2>
+                    <div class="divider"></div>
+                    <p>
+                        Membangun masa depan perkebunan yang lebih produktif dan
+                        berkelanjutan.
+                    </p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-icon-box">
                         <i class="fas fa-tree"></i>
-                        <span class="card-badge">Premium</span>
+                        <span>UD SUMBER JAYA</span>
                     </div>
-                    <div class="info">
-                        <span class="tag">Hasil Konsisten</span>
-                        <h3>D X P SPRING</h3>
-                        <p>Varietas premium dengan kualitas buah unggul dan potensi hasil yang konsisten sepanjang tahun.</p>
-                        <ul class="feature-list">
-                            <li><i class="fas fa-check-circle"></i> Rendemen CPO tinggi (24-26%)</li>
-                            <li><i class="fas fa-check-circle"></i> Tandan buah besar dan seragam</li>
-                            <li><i class="fas fa-check-circle"></i> Adaptif terhadap perubahan iklim</li>
+                    <div class="about-text">
+                        <h3>Profil Usaha</h3>
+                        <p>
+                            <strong>UD SUMBER JAYA</strong> adalah usaha yang
+                            bergerak di bidang penjualan bibit kelapa sawit
+                            bersertifikat. Kami berkomitmen untuk menyediakan
+                            bibit unggul berkualitas tinggi guna membantu petani
+                            dan pengusaha perkebunan meningkatkan hasil produksi
+                            secara berkelanjutan.
+                        </p>
+                        <p>
+                            Dengan pengalaman dan dedikasi, setiap bibit yang
+                            kami distribusikan telah melalui proses seleksi
+                            ketat dan sesuai dengan standar resmi perbenihan.
+                        </p>
+
+                        <ul class="contact-list">
+                            <li>
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span
+                                    >Desa Silo Bonto Dusun 1, Kecamatan Silau
+                                    Laut, Kabupaten Asahan, Sumatera Utara</span
+                                >
+                            </li>
+                            <li>
+                                <i class="fab fa-whatsapp"></i>
+                                <span>
+                                    WhatsApp:
+                                    <a
+                                        href="https://api.whatsapp.com/send?phone=6281362378843&text=Halo%20UD%20SUMBER%20JAYA,%20saya%20ingin%20bertanya%20mengenai%20bibit%20kelapa%20sawit."
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        >+62 813-6237-8843</a
+                                    >
+                                    (Khairul Rahmadi)
+                                </span>
+                            </li>
                         </ul>
-                        <div class="land-info">
-                            <strong>Kesesuaian Lahan:</strong>
-                            Dataran rendah (0-200 mdpl), curah hujan merata 1.800-2.500 mm/tahun.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE VARIETAS -->
+        <section id="page-varietas" class="page">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Katalog Varietas Bibit</h2>
+                    <div class="divider"></div>
+                    <p>
+                        Kenali pilihan varietas unggul yang tersedia di UD
+                        SUMBER JAYA.
+                    </p>
+                </div>
+
+                <div class="grid">
+                    <!-- Varietas 1: AVROS -->
+                    <article class="card">
+                        <div class="card-icon-wrapper">
+                            <i class="fas fa-seedling"></i>
+                            <span class="card-badge">Unggulan</span>
+                        </div>
+                        <div class="info">
+                            <span class="tag">Produktivitas Tinggi</span>
+                            <h3>D X P AVROS</h3>
+                            <p>
+                                Varietas unggul yang telah teruji dengan
+                                produktivitas tinggi dan ketahanan terhadap
+                                kondisi lingkungan.
+                            </p>
+                            <ul class="feature-list">
+                                <li>
+                                    <i class="fas fa-check-circle"></i> Produksi
+                                    TBS tinggi (25-30 ton/ha/tahun)
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i> Tahan
+                                    terhadap penyakit busuk pangkal batang
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i> Daging
+                                    buah tebal dan rendemen tinggi
+                                </li>
+                            </ul>
+                            <div class="land-info">
+                                <strong>Kesesuaian Lahan:</strong>
+                                Dataran rendah hingga sedang (0-400 mdpl), curah
+                                hujan 1.500-3.000 mm/tahun.
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Varietas 2: TEMBHA -->
+                    <article class="card">
+                        <div class="card-icon-wrapper">
+                            <i class="fas fa-leaf"></i>
+                            <span class="card-badge">Adaptif</span>
+                        </div>
+                        <div class="info">
+                            <span class="tag">Pertumbuhan Cepat</span>
+                            <h3>D X P TEMBHA</h3>
+                            <p>
+                                Bibit dengan pertumbuhan vegetatif cepat dan
+                                adaptif terhadap berbagai jenis tanah
+                                perkebunan.
+                            </p>
+                            <ul class="feature-list">
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    Pertumbuhan batang cepat dan kokoh
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i> Produksi
+                                    TBS stabil (20-26 ton/ha/tahun)
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i> Cocok
+                                    untuk lahan marginal
+                                </li>
+                            </ul>
+                            <div class="land-info">
+                                <strong>Kesesuaian Lahan:</strong>
+                                Lahan kering hingga basah (0-300 mdpl), toleran
+                                terhadap tanah asam.
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Varietas 3: SPRING -->
+                    <article class="card">
+                        <div class="card-icon-wrapper">
+                            <i class="fas fa-tree"></i>
+                            <span class="card-badge">Premium</span>
+                        </div>
+                        <div class="info">
+                            <span class="tag">Hasil Konsisten</span>
+                            <h3>D X P SPRING</h3>
+                            <p>
+                                Varietas premium dengan kualitas buah unggul dan
+                                potensi hasil yang konsisten sepanjang tahun.
+                            </p>
+                            <ul class="feature-list">
+                                <li>
+                                    <i class="fas fa-check-circle"></i> Rendemen
+                                    CPO tinggi (24-26%)
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i> Tandan
+                                    buah besar dan seragam
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i> Adaptif
+                                    terhadap perubahan iklim
+                                </li>
+                            </ul>
+                            <div class="land-info">
+                                <strong>Kesesuaian Lahan:</strong>
+                                Dataran rendah (0-200 mdpl), curah hujan merata
+                                1.800-2.500 mm/tahun.
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE KEUNGGULAN -->
+        <section id="page-keunggulan" class="page">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Mengapa Memilih Kami?</h2>
+                    <div class="divider"></div>
+                    <p>
+                        Komitmen kami adalah memberikan yang terbaik untuk
+                        investasi perkebunan Anda.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h4>Bersertifikat Resmi</h4>
+                        <p>
+                            Seluruh bibit yang kami jual telah memiliki
+                            sertifikasi resmi dari lembaga perbenihan nasional.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4>Kualitas Unggul</h4>
+                        <p>
+                            Bibit diseleksi secara ketat dari indukan terbaik
+                            untuk memastikan pertumbuhan yang sehat dan seragam.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-truck-fast"></i>
+                        </div>
+                        <h4>Pengiriman Skala Besar</h4>
+                        <p>
+                            Melayani pengiriman bibit dalam jumlah besar ke
+                            berbagai daerah dengan aman dan terjadwal.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h4>Harga Kompetitif</h4>
+                        <p>
+                            Kami menawarkan harga yang bersaing dengan kualitas
+                            terbaik untuk nilai investasi maksimal.
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h4>Konsultasi Gratis</h4>
+                        <p>
+                            Tim kami siap memberikan konsultasi teknis mengenai
+                            budidaya kelapa sawit dan pemilihan varietas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE KONTAK -->
+        <section id="page-kontak" class="page">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>Hubungi Kami</h2>
+                    <div class="divider"></div>
+                    <p>Kami siap membantu kebutuhan bibit kelapa sawit Anda.</p>
+                </div>
+
+                <div class="contact-wrapper">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Alamat Usaha</h4>
+                            <p>
+                                Desa Silo Bonto Dusun 1, Kecamatan Silau Laut,
+                                Kabupaten Asahan, Sumatera Utara
+                            </p>
                         </div>
                     </div>
-                </article>
-            </div>
-        </div>
-    </div>
 
-    <!-- PAGE KEUNGGULAN -->
-    <div id="page-keunggulan" class="page">
-        <div class="section-container">
-            <div class="section-header">
-                <h2>Mengapa Memilih Kami?</h2>
-                <div class="divider"></div>
-                <p>Komitmen kami adalah memberikan yang terbaik untuk investasi perkebunan Anda.</p>
-            </div>
-            
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-certificate"></i></div>
-                    <h4>Bersertifikat Resmi</h4>
-                    <p>Seluruh bibit yang kami jual telah memiliki sertifikasi resmi dari lembaga perbenihan nasional.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-leaf"></i></div>
-                    <h4>Kualitas Unggul</h4>
-                    <p>Bibit diseleksi secara ketat dari indukan terbaik untuk memastikan pertumbuhan yang sehat dan seragam.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-truck-fast"></i></div>
-                    <h4>Pengiriman Skala Besar</h4>
-                    <p>Melayani pengiriman bibit dalam jumlah besar ke berbagai daerah dengan aman dan terjadwal.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-hand-holding-usd"></i></div>
-                    <h4>Harga Kompetitif</h4>
-                    <p>Kami menawarkan harga yang bersaing dengan kualitas terbaik untuk nilai investasi maksimal.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
-                    <h4>Konsultasi Gratis</h4>
-                    <p>Tim kami siap memberikan konsultasi teknis mengenai budidaya kelapa sawit dan pemilihan varietas.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- PAGE KONTAK -->
-    <div id="page-kontak" class="page">
-        <div class="section-container">
-            <div class="section-header">
-                <h2>Hubungi Kami</h2>
-                <div class="divider"></div>
-                <p>Kami siap membantu kebutuhan bibit kelapa sawit Anda.</p>
-            </div>
-            
-            <div class="contact-wrapper">
-                <div class="contact-item">
-                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-                    <div class="contact-text">
-                        <h4>Alamat Usaha</h4>
-                        <p>Desa Silo Bonto Dusun 1, Kecamatan Silau Laut, Kabupaten Asahan, Sumatera Utara</p>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>WhatsApp (Khairul Rahmadi)</h4>
+                            <p>
+                                Silakan klik nomor di bawah ini untuk langsung
+                                terhubung via WhatsApp Web / Aplikasi:
+                            </p>
+                            <a
+                                href="https://api.whatsapp.com/send?phone=6281362378843&text=Halo%20UD%20SUMBER%20JAYA,%20saya%20ingin%20bertanya%20mengenai%20bibit%20kelapa%20sawit."
+                                class="btn-wa-text"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <i class="fab fa-whatsapp"></i> +62
+                                813-6237-8843
+                            </a>
+                        </div>
                     </div>
-                </div>
 
-                <div class="contact-item">
-                    <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
-                    <div class="contact-text">
-                        <h4>WhatsApp (Khairul Rahmadi)</h4>
-                        <p>Silakan klik nomor di bawah ini untuk langsung terhubung via WhatsApp Web / Aplikasi:</p>
-                        <!-- Tautan WA di Kontak (Web/App) -->
-                        <a href="https://api.whatsapp.com/send?phone=6281362378843&text=Halo%20UD%20SUMBER%20JAYA,%20saya%20ingin%20bertanya%20mengenai%20bibit%20kelapa%20sawit." class="btn-wa-text" target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-whatsapp"></i> +62 813-6237-8843
+                    <!-- QR CODE WHATSAPP -->
+                    <div class="qr-container">
+                        <h4>Scan QR Code untuk Chat</h4>
+                        <img
+                            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://api.whatsapp.com/send?phone=6281362378843&text=Halo%20UD%20SUMBER%20JAYA,%20saya%20ingin%20bertanya%20mengenai%20bibit%20kelapa%20sawit."
+                            alt="QR Code WhatsApp UD Sumber Jaya"
+                        />
+                        <p>
+                            Buka kamera HP Anda dan arahkan ke QR Code di atas.
+                        </p>
+                    </div>
+
+                    <div class="contact-cta">
+                        <a
+                            href="https://api.whatsapp.com/send?phone=6281362378843&text=Halo%20UD%20SUMBER%20JAYA,%20saya%20ingin%20bertanya%20mengenai%20bibit%20kelapa%20sawit."
+                            class="btn-wa-large"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i class="fab fa-whatsapp"></i> Hubungi via WhatsApp
                         </a>
                     </div>
                 </div>
-
-                <!-- BAGIAN QR CODE WHATSAPP -->
-                <div class="qr-container">
-                    <h4>Scan QR Code untuk Chat</h4>
-                    <!-- QR Code ini otomatis mengarah ke WA -->
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://api.whatsapp.com/send?phone=6281362378843&text=Halo%20UD%20SUMBER%20JAYA,%20saya%20ingin%20bertanya%20mengenai%20bibit%20kelapa%20sawit." alt="QR Code WhatsApp UD Sumber Jaya">
-                    <p>Buka kamera HP Anda dan arahkan ke QR Code di atas.</p>
-                </div>
-
-                <div style="text-align: center;">
-                    <!-- Tombol WA Besar (Web/App) -->
-                    <a href="https://api.whatsapp.com/send?phone=6281362378843&text=Halo%20UD%20SUMBER%20JAYA,%20saya%20ingin%20bertanya%20mengenai%20bibit%20kelapa%20sawit." class="btn-wa-large" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-whatsapp"></i> Hubungi via WhatsApp
-                    </a>
-                </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- FOOTER -->
-    <footer>
-        <span class="footer-logo">UD SUMBER JAYA</span>
-        <p>&copy; 2024 UD SUMBER JAYA. All Rights Reserved. | Bibit Kelapa Sawit Bersertifikat</p>
-    </footer>
+        <!-- FOOTER -->
+        <footer>
+            <span class="footer-logo">UD SUMBER JAYA</span>
+            <p>
+                &copy; 2024 UD SUMBER JAYA. All Rights Reserved. | Bibit Kelapa
+                Sawit Bersertifikat
+            </p>
+        </footer>
 
-    <!-- TOMBOL WHATSAPP MELAYANG (FLOATING) -->
-    <!-- Tautan WA Melayang (Web/App) -->
-    <a href="https://api.whatsapp.com/send?phone=6281362378843&text=Halo%20UD%20SUMBER%20JAYA,%20saya%20ingin%20bertanya%20mengenai%20bibit%20kelapa%20sawit." class="wa-float" target="_blank" rel="noopener noreferrer" title="Hubungi via WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+        <!-- TOMBOL WHATSAPP MELAYANG -->
+        <a
+            href="https://api.whatsapp.com/send?phone=6281362378843&text=Halo%20UD%20SUMBER%20JAYA,%20saya%20ingin%20bertanya%20mengenai%20bibit%20kelapa%20sawit."
+            class="wa-float"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Hubungi via WhatsApp"
+            aria-label="Hubungi via WhatsApp"
+        >
+            <i class="fab fa-whatsapp"></i>
+        </a>
 
-    <!-- JAVASCRIPT -->
-    <script>
-        function navigate(pageId, event) {
-            if (event) event.preventDefault();
-
-            const pages = document.querySelectorAll('.page');
-            pages.forEach(page => page.classList.remove('active'));
-
-            const targetPage = document.getElementById('page-' + pageId);
-            if (targetPage) {
-                targetPage.classList.add('active');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-
-            const navLinks = document.querySelectorAll('.nav-links a');
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('data-page') === pageId) {
-                    link.classList.add('active');
-                }
-            });
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const hash = window.location.hash.replace('#', '');
-            if (hash && document.getElementById('page-' + hash)) {
-                navigate(hash);
-            }
-        });
-    </script>
-</body>
+        <!-- JavaScript -->
+        <script src="script.js" defer></script>
+    </body>
 </html>
